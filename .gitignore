@@ -1,0 +1,13 @@
+# Ignore compiled and temporary build files
+*.exe
+*.o
+*.obj
+*.out
+*.log
+*.txt
+# Ignore shell history and temporary editor files
+*~
+*.swp
+.DS_Store
+# Ignore temporary Code Runner files
+tempCodeRunnerFile.*
