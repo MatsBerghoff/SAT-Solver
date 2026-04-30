@@ -1,0 +1,11 @@
+ssh smmsber3@ls2-student01.cs.tu-dortmund.de
+
+parallel ./testScript.sh ::: 10 100 250 500 1000 1500 2000 ::: $(seq 10 20 4000) ::: 3 ::: $(seq 200) | sed -e 's/-inf\|-nan\|inf/0/g' | ./DatabaseThingy -n  -d
+
+scp smmsber3@ls2-student01.cs.tu-dortmund.de:/home/smmsber3/BA/results.txt /home/mats/BAlocal/results1234.txt 
+scp /mnt/c/Users/mats_/source/repos/Mats-BA/Mats-BA/Code/ smmsber3@ls2-student01.cs.tu-dortmund.de:/home/smmsber3/BA/
+
+./CreateInstance -m 2000 -n 1000 | ./CalculateBPMessages -s | sage
+
+GSL_RNG_SEED=$(shuf -i 0-4294967295 -n 1) ./CreateInstance -t
+GSL_RNG_SEED= ./CreateInstance -t | ./CalculateBPMessages -m
